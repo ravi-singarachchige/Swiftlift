@@ -80,4 +80,27 @@ body.size-compact .page-title{font-size:22px}
 .phone.dark .statusbar{background:transparent;color:#eee}
 .phone.dark .home-indicator,.phone.dark .signal i,.phone.dark .battery i,.phone.dark .battery::before{background:#eee}
 .phone.dark .battery{border-color:#eee}
+.phone.dark .pill-btn.outline{background:#23272e;color:#ff6b84;border-color:#ff6b84}
+.phone.dark .saved-card{background:#23272e;color:#f3f4f5}
+.phone.dark .ticket-mini{color:#f3f4f5}
+.phone.dark .ticket-mini .expiry,.phone.dark .ticket-mini .chev,.phone.dark .status,.phone.dark .text-btn{color:#ff6b84}
+.phone.dark .tiny,.phone.dark .hint,.phone.dark .history-caution,.phone.dark .no-items,.phone.dark .screen-note,.phone.dark .tracker li.todo{color:#b7bcc1}
+.phone.dark .ticket-history-tabs{border-color:#2a2e33}
+.phone.dark .ticket-history-tabs button.active{color:#ff6b84;border-bottom-color:#ff6b84}
+.topbar>.page-title:first-child{padding-left:7px}
+.search-map{padding:16px 15px 0;background:transparent}
+.search-map .map-picture{border-radius:8px}
+.home-main .chips{padding:12px 0 0}
+.tip+.link-card,.softcard+.link-card{margin-top:12px}
+.pay-choice~.pill-btn,.refund-choice~.pill-btn,.tip+.pill-btn{margin-top:16px}
+.ticket-history-tabs{margin:0 15px 12px}
+.details-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;border-bottom:1px solid #eee;padding:13px 0}
+.phone.dark .details-row{border-color:#2a2e33}
+.phone.dark .card{border-color:#2a2e33}
+.card .ticket-mini{align-items:center;gap:10px;color:inherit}
+.card .ticket-mini .minibody{flex:1;min-width:0}
+.card .ticket-mini strong{font-size:14px}
+.card .ticket-mini p{font-size:12px;margin:6px 0 4px}
+.card .ticket-mini .expiry{font-size:12px;color:var(--red)}
+.card .ticket-mini .chev{color:var(--red);display:flex}
 @media(max-width:480px){.desktop-note{display:none}}
