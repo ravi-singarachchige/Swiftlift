@@ -93,6 +93,29 @@ body.size-compact .page-title{font-size:22px}
 .phone.dark .statusbar{background:transparent;color:#eee}
 .phone.dark .home-indicator,.phone.dark .signal i,.phone.dark .battery i,.phone.dark .battery::before{background:#eee}
 .phone.dark .battery{border-color:#eee}
+.phone.dark .pill-btn.outline{background:#23272e;color:#ff6b84;border-color:#ff6b84}
+.phone.dark .saved-card{background:#23272e;color:#f3f4f5}
+.phone.dark .ticket-mini{color:#f3f4f5}
+.phone.dark .ticket-mini .expiry,.phone.dark .ticket-mini .chev,.phone.dark .status,.phone.dark .text-btn{color:#ff6b84}
+.phone.dark .tiny,.phone.dark .hint,.phone.dark .history-caution,.phone.dark .no-items,.phone.dark .screen-note,.phone.dark .tracker li.todo{color:#b7bcc1}
+.phone.dark .ticket-history-tabs{border-color:#2a2e33}
+.phone.dark .ticket-history-tabs button.active{color:#ff6b84;border-bottom-color:#ff6b84}
+.topbar>.page-title:first-child{padding-left:7px}
+.search-map{padding:16px 15px 0;background:transparent}
+.search-map .map-picture{border-radius:8px}
+.home-main .chips{padding:12px 0 0}
+.tip+.link-card,.softcard+.link-card{margin-top:12px}
+.pay-choice~.pill-btn,.refund-choice~.pill-btn,.tip+.pill-btn{margin-top:16px}
+.ticket-history-tabs{margin:0 15px 12px}
+.details-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;border-bottom:1px solid #eee;padding:13px 0}
+.phone.dark .details-row{border-color:#2a2e33}
+.phone.dark .card{border-color:#2a2e33}
+.card .ticket-mini{align-items:center;gap:10px;color:inherit}
+.card .ticket-mini .minibody{flex:1;min-width:0}
+.card .ticket-mini strong{font-size:14px}
+.card .ticket-mini p{font-size:12px;margin:6px 0 4px}
+.card .ticket-mini .expiry{font-size:12px;color:var(--red)}
+.card .ticket-mini .chev{color:var(--red);display:flex}
 @media(max-width:480px){.desktop-note{display:none}}
 
 </style>
@@ -140,7 +163,7 @@ const PLACES=['University of Calgary','Maxwell Soccer Centre','Sunalta Station',
 const FARES=[{id:'youth',label:'Youth (6–17)',price:2.75},{id:'adult',label:'Adult (18–64)',price:3.75},{id:'senior',label:'Senior (65+)',price:2.75}];
 const BASE_NOTICES=[
  {id:'n2',date:'Today',title:'Routes 2 and 36 are delayed',text:'Sample alert: routes 2 and 36 are about 10 minutes behind because of road construction. Open Find a route and compare the options before you leave.',time:'7:45 AM'},
- {id:'n1',date:'Today',title:'Your pass expires soon',text:'Your General Monthly Pass expires Nov 1. Renew it before you travel if you still need it.',time:'8:10 AM'},
+ {id:'n1',date:'Today',title:'Your pass expires soon',text:'Your General Monthly Pass expires Dec 1. Renew it before you travel if you still need it.',time:'8:10 AM'},
  {id:'n3',date:'Yesterday',title:'Your ticket is ready',text:'Your adult single ticket is in Tickets. Choose Show ticket and hold the QR code to the scanner.',time:'4:32 PM'},
  {id:'n4',date:'Yesterday',title:'Red Line is back on time',text:'The earlier Red Line delay has cleared. This is a sample notice.',time:'2:15 PM'}
 ];
@@ -160,17 +183,17 @@ const state={
  helpQuery:'',processing:false,lastOrder:null,activeJourney:null,lastSection:'home',favEditError:'',
  favHome:'Sunalta Station',favWork:'University of Calgary',
  tickets:[
-  {id:'pass-1',title:'Adult UofC Pass — Fall 2026',category:'Adult',expiry:'Jan 1, 2027',value:0,status:'ACTIVE',when:'Aug 15, 2026',sub:'Valid for the term'},
-  {id:'pass-2',title:'General Monthly Pass',category:'Adult',expiry:'Nov 1, 2026',value:0,status:'ACTIVE',when:'Oct 1, 2026',sub:'Expires Nov 1, 2026'},
+  {id:'pass-1',title:'Adult UofC Pass — Fall 2026',category:'Adult',expiry:'Jan 1, 2027',value:0,pass:true,status:'ACTIVE',when:'Aug 15, 2026',sub:'Valid for the term'},
+  {id:'pass-2',title:'General Monthly Pass',category:'Adult',expiry:'Dec 1, 2026',value:0,pass:true,status:'ACTIVE',when:'Nov 1, 2026',sub:'Expires Dec 1, 2026'},
   {id:'old-unused-1',title:'Adult single ticket',category:'Adult',expiry:'Unused',value:3.60,status:'UNUSED',when:'Aug 24, 2026',sub:'Purchased at 10:07 AM'},
-  {id:'old-unused-2',title:'Adult monthly pass',category:'Adult',expiry:'Refund in progress',value:112,status:'REFUND_PENDING',when:'Aug 21, 2026',sub:'Purchased at 3:46 PM'},
+  {id:'old-unused-2',title:'Adult single ticket',category:'Adult',expiry:'Refund in progress',value:3.75,status:'REFUND_PENDING',when:'Nov 23, 2026',sub:'Purchased at 3:46 PM'},
   {id:'seed-app',title:'Youth single ticket',category:'Youth',expiry:'Refund approved',value:2.75,status:'REFUND_PENDING',when:'Nov 18, 2026',sub:'Purchased at 8:12 AM'},
   {id:'seed-done',title:'Senior single ticket',category:'Senior',expiry:'Refunded',value:2.75,status:'REFUNDED',when:'Nov 10, 2026',sub:'Purchased at 5:02 PM'},
   {id:'hack',title:'Adult single ticket — Hackathon',category:'Adult',expiry:'Used',value:3.75,status:'USED',when:'Oct 18, 2026',sub:'Used at 9:37 AM'},
   {id:'u25',title:'Adult UPass 2025',category:'Adult',expiry:'Expired',value:0,status:'EXPIRED',when:'Sep 1, 2025',sub:'Expired'}
  ],
  refunds:[
-  {id:'r-sub',ticketId:'old-unused-2',title:'Adult monthly pass',value:112,status:'Submitted',submitted:'Nov 24, 2026',approved:null,refunded:null,expectedApprove:'Nov 26, 2026',expectedRefund:'Dec 1, 2026',method:'Visa •••• 4242'},
+  {id:'r-sub',ticketId:'old-unused-2',title:'Adult single ticket',value:3.75,status:'Submitted',submitted:'Nov 24, 2026',approved:null,refunded:null,expectedApprove:'Nov 26, 2026',expectedRefund:'Dec 1, 2026',method:'Visa •••• 4242'},
   {id:'r-app',ticketId:'seed-app',title:'Youth single ticket',value:2.75,status:'Approved',submitted:'Nov 20, 2026',approved:'Nov 22, 2026',refunded:null,expectedApprove:'Nov 22, 2026',expectedRefund:'Nov 27, 2026',method:'Visa •••• 4242'},
   {id:'r-done',ticketId:'seed-done',title:'Senior single ticket',value:2.75,status:'Refunded',submitted:'Nov 12, 2026',approved:'Nov 14, 2026',refunded:'Nov 18, 2026',expectedApprove:'Nov 14, 2026',expectedRefund:'Nov 18, 2026',method:'Visa •••• 4242'}
  ]
@@ -178,7 +201,7 @@ const state={
 let toastTimer;
 function ticketById(id){return state.tickets.find(t=>t.id===id)}
 function refundFor(id){return state.refunds.find(r=>r.ticketId===id)}
-function refundable(t){return !!t && t.value>0 && (t.status==='UNUSED'||t.status==='ACTIVE') && !refundFor(t.id)}
+function refundable(t){return !!t && !t.pass && t.value>0 && (t.status==='UNUSED'||t.status==='ACTIVE') && !refundFor(t.id)}
 function boardable(){return [ticketById(state.activeTicket),...state.tickets].find(t=>t&&(t.status==='ACTIVE'||t.status==='UNUSED'))}
 function buildRoutes(dest){
  const d=dest||'your stop';
@@ -340,7 +363,6 @@ function qrTicket(){
  <div class="qr-panel"><div class="qr-white"><strong>Show ticket</strong><div class="small" style="color:#333;margin-top:4px">${e(found.title)}</div><img src="${QR_IMAGE}" alt="Demo QR code. Not valid for transit."/><div class="demo-mark">Demo QR — not valid for transit</div></div><div class="qr-valid">${blocked?'Not valid to board':'Valid until 9:24 PM · sample'}</div></div>
  ${tip('Hold the code steady in front of the scanner. You do not collect a paper ticket.')}
  <div class="between" style="margin-top:8px"><button class="pill-btn outline" data-nav="ticket-home">Tickets</button><button class="pill-btn" data-nav="home">Done</button></div>
- ${refundable(found)?`<button class="text-btn" style="width:100%" data-action="start-refund" data-id="${found.id}">Request a refund for this unused ticket</button>`:''}
  </div>`;
 }
 function ticketBuy(){
@@ -517,11 +539,13 @@ function payErrorFor(last4){
  return '';
 }
 function completePurchase(){
- const fare=FARES.find(f=>state.qty[f.id]>0)||FARES[1];
- const id='demo-'+Date.now();
- const lines=FARES.filter(f=>state.qty[f.id]>0).map(f=>({label:f.label,qty:state.qty[f.id],price:f.price}));
+ const stampId=Date.now();
+ const lines=FARES.filter(f=>state.qty[f.id]>0).map(f=>({id:f.id,label:f.label,qty:state.qty[f.id],price:f.price}));
  const cost=total();
- state.tickets.unshift({id,title:fare.label+' ticket',category:fare.label.split(' ')[0],expiry:'Today, 9:24 PM',value:cost,status:'ACTIVE',when:stamp(new Date()),sub:'Demo purchase · unused'});
+ // One ticket per fare type, so a mixed order (e.g. 1 Youth + 1 Adult) is not filed under a single fare.
+ const newTickets=lines.map(l=>({id:'demo-'+l.id+'-'+stampId,title:(l.qty>1?l.qty+' × ':'')+l.label+(l.qty>1?' tickets':' ticket'),category:l.label.split(' ')[0],expiry:'Today, 9:24 PM',value:l.qty*l.price,status:'ACTIVE',when:stamp(new Date()),sub:'Demo purchase · unused'}));
+ state.tickets.unshift(...newTickets);
+ const id=newTickets[0].id;
  state.lastOrder={lines,total:cost,method:methodLabel(),when:stamp(new Date())+' · demo',ticketId:id};
  state.activeTicket=id;
  state.qty={youth:0,adult:0,senior:0};

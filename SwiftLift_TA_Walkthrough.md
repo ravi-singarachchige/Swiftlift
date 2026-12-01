@@ -55,7 +55,7 @@ Optional: repeat step 5 with `9999` to see the “payment service did not respon
 1. Tap **Tickets**, then **Ticket history & refunds**. Profile opens this same list.
 2. Tap **Refunds**.
 3. Read the three sample trackers:
-   - Adult monthly pass: **Submitted** Nov 24, 2026, expected completion Dec 1, 2026
+   - Adult single ticket: **Submitted** Nov 24, 2026, expected completion Dec 1, 2026
    - Youth single ticket: **Approved** Nov 22, 2026, expected refund Nov 27, 2026
    - Senior single ticket: **Refunded** Nov 18, 2026, back on Visa •••• 4242
 4. Tap **Unused**. Tap **Request refund** on **Adult single ticket** (Aug 24, 2026, $3.60).
