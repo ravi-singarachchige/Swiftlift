@@ -32,7 +32,34 @@ A headless Node script loaded `app.js` and checked these, all passing:
 - A 1 Youth + 2 Adult order creates two tickets with the right titles and prices, a $10.25 total, and the Payment complete screen.
 - A single Adult order still creates one "Adult (18–64) ticket" at $3.75.
 
-The page was not opened in a browser for this PR. Click through the TA walkthrough once before merging.
+All four fixes were also checked by hand in the browser.
+
+### Screenshots (before = `main`, the version on GitHub Pages; after = this branch)
+
+**1. No refund action on the QR screen** (unused Adult single ticket → Show ticket)
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/qr-screen-before.png" width="300"> | <img src="docs/pr-screenshots/qr-screen-after.png" width="300"> |
+
+**2. The sample refund is no longer a pass** (Tickets → Ticket history & refunds → Refunds)
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/refunds-before.png" width="300"> | <img src="docs/pr-screenshots/refunds-after.png" width="300"> |
+
+**3. The monthly pass is no longer past its expiry** (Tickets → Ready to board, and Notifications)
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/ready-to-board-before.png" width="300"> | <img src="docs/pr-screenshots/ready-to-board-after.png" width="300"> |
+| <img src="docs/pr-screenshots/notifications-before.png" width="300"> | <img src="docs/pr-screenshots/notifications-after.png" width="300"> |
+
+**4. A mixed order creates one ticket per fare type** (buy 1 Youth + 2 Adult, then Tickets)
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/mixed-order-before.png" width="300"> | <img src="docs/pr-screenshots/mixed-order-after.png" width="300"> |
 
 ---
 
@@ -56,8 +83,42 @@ This part adds CSS rules only, with no logic changes. The same block of 23 rules
 - 12px gap between a tip or soft card and the link card after it
 - 16px gap above the main button after payment choices, refund choices and tips
 - History filter tabs get side and bottom margins
-- Refund review rows (`.details-row`) laid out as label/value pairs with dividers
-- **Ready to board** ticket cards: centred icon, text wraps correctly, set font sizes, red expiry and chevron
+- Refund review rows (`.details-row`) laid out as label/value pairs with dividers. Before, they had no layout, so each label ran straight into its value (e.g. "TicketAdult single ticket")
+- **Ready to board** ticket cards: chevron centred on the right, tighter text, set font sizes, red price/expiry line
+
+### Screenshots (dark mode is on for all but the last pair)
+
+**Profile: saved card panel** (before, it was a near-white box with unreadable text)
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/dark-profile-before.png" width="300"> | <img src="docs/pr-screenshots/dark-profile-after.png" width="300"> |
+
+**Tickets: Ready to board cards** (before, the text was black on dark grey)
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/dark-tickets-before.png" width="300"> | <img src="docs/pr-screenshots/dark-tickets-after.png" width="300"> |
+
+**Review refund: label/value rows**
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/dark-refund-review-before.png" width="300"> | <img src="docs/pr-screenshots/dark-refund-review-after.png" width="300"> |
+
+**Ticket history: filter tabs, muted text, card borders**
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/dark-history-before.png" width="300"> | <img src="docs/pr-screenshots/dark-history-after.png" width="300"> |
+
+**Find a route: map padding and rounded corners** (light mode)
+
+| Before | After |
+|---|---|
+| <img src="docs/pr-screenshots/find-route-before.png" width="300"> | <img src="docs/pr-screenshots/find-route-after.png" width="300"> |
+
+Screenshots were taken with headless Edge at a 390px phone width (2× scale). Every pair goes through the same clicks on `main` and on this branch. They are stored in `docs/pr-screenshots/`.
 
 ---
 
