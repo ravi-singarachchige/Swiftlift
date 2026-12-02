@@ -35,18 +35,29 @@ const PLACES=['University of Calgary','Maxwell Soccer Centre','Sunalta Station',
 const FARES=[{id:'youth',label:'Youth (6–17)',price:2.75},{id:'adult',label:'Adult (18–64)',price:3.75},{id:'senior',label:'Senior (65+)',price:2.75}];
 const BASE_NOTICES=[
  {id:'n2',date:'Today',title:'Routes 2 and 36 are delayed',text:'Sample alert: routes 2 and 36 are about 10 minutes behind because of road construction. Open Find a route and compare the options before you leave.',time:'7:45 AM'},
- {id:'n1',date:'Today',title:'Your pass expires soon',text:'Your General Monthly Pass expires Dec 1. Renew it before you travel if you still need it.',time:'8:10 AM'},
- {id:'n3',date:'Yesterday',title:'Your ticket is ready',text:'Your adult single ticket is in Tickets. Choose Show ticket and hold the QR code to the scanner.',time:'4:32 PM'},
+ {id:'n1',account:true,date:'Today',title:'Your pass expires soon',text:'Your General Monthly Pass expires Dec 1. Renew it before you travel if you still need it.',time:'8:10 AM'},
+ {id:'n3',account:true,date:'Yesterday',title:'Your ticket is ready',text:'Your adult single ticket is in Tickets. Choose Show ticket and hold the QR code to the scanner.',time:'4:32 PM'},
  {id:'n4',date:'Yesterday',title:'Red Line is back on time',text:'The earlier Red Line delay has cleared. This is a sample notice.',time:'2:15 PM'}
 ];
 const HELP=[
- {title:'Board with your QR code',keywords:'board scan qr ticket show',steps:['Open SwiftLift and tap Show ticket on Home, or open Tickets and choose the active ticket.','Hold the code steady in front of the scanner. The screen says Show ticket, not a paper pickup.','Check the valid-until time on the ticket. If it is expired, buy another ticket.','The code in this prototype is a demo and will not open a real gate.']},
- {title:'Fare types',keywords:'fare youth adult senior price',steps:['Youth (6–17) and Senior (65+) are $2.75 in this sample fare table.','Adult (18–64) is $3.75.','Prices sit beside each ticket type. The total updates before you pay.','Fares are sample prices for the prototype, not a live Calgary Transit fare table.']},
- {title:'Refunds',keywords:'refund cancel pending status tracker',steps:['Open Tickets, then Ticket history & refunds.','Choose an unused single ticket and tap Request refund. Passes in this demo cannot be refunded in the app.','Review the amount and submit. You will not be charged again, and the ticket can no longer be used.','The status tracker shows Submitted, Approved, and Refunded with dates. Money returns to the original card. A new request is not finished on the same day.']},
- {title:'Find a route',keywords:'route plan trip saved home work',steps:['Tap Routes or Find a route.','Type a landmark. Suggestions appear as you type, so you do not need the exact civic address.','Or tap a saved place such as Home or Work.','Compare the options, including sample delays, then tap Select.','Save route keeps the trip on Home and in Notifications. Copy route lets you paste it into a message.']},
- {title:'Payment',keywords:'card pay apple google saved',steps:['Your saved Visa is already selected. You do not type the full card number again.','Choose Apple Pay or Google Pay only as a demo of those wallets. They use the same saved card.','Choose A different card to enter the last 4 digits only.','Last 4 of 0000 is declined. Last 4 of 9999 acts like the payment service did not respond. Any other 4 digits succeeds in this demo.','Nothing on this prototype charges a real card.']},
- {title:'Contact',keywords:'contact phone help call 403',steps:['Calgary Transit customer service: 403-262-1000.','This prototype cannot place a call. Use Copy number and phone them yourself.','For a lost bag or an accessibility request that this app does not cover, the phone line is the right next step.']}
+ {title:'Use your ticket',keywords:'board scan qr ticket show wallet email guest registered user account',sections:[
+  {label:'Guest',steps:['Your ticket and QR code are in the email we sent to the address you entered at checkout. On the Payment complete screen, tap Open the email (demo) to see your ticket and QR code. Guests do not get the Show ticket screen, which is only for registered users.','Keep that email. It is how you get your ticket back later. Guests cannot see the Tickets list or ticket history, so log in or create an account if you want those.','A ticket bought as a guest is not added to an account afterwards.']},
+  {label:'Registered user',steps:['Tap Show ticket on Home. It appears whenever you have a ticket ready and opens a QR code for each ticket you can use. Scroll down to see the others.','You can also open Tickets and tap a ticket under Ready to board, or open Ticket history & refunds and tap Show ticket on an active ticket.','Right after you pay, tap Show ticket on the Payment complete screen to open the codes for that order.','Only active or unused tickets can be shown. Used, expired and refunded tickets cannot be used to board.']}
+ ],note:'Hold the code steady in front of the scanner and check the valid-until time shown with it. The code in this prototype is a demo and will not open a real gate. After the scanner reads a code, tap Scanned (demo) under that ticket. That ticket becomes used, leaves the Show ticket shortcut on Home and can no longer be refunded. A pass that is not active yet shows its code with an Activate button underneath. Tap it to activate the pass. An active pass shows a greyed Active label instead of a scan button, and it stays active because it can be scanned again. A ticket or pass with a refund request cannot be scanned or activated.'},
+ {title:'Fare types',keywords:'fare youth adult senior price quantity buy tickets total',steps:['Youth (6–17) and Senior (65+) are $2.75 each in this sample fare table. Adult (18–64) is $3.75.','Open Buy Tickets and use the + and − buttons beside each fare type. You can buy up to 20 of each type and mix types in one order.','The total updates as you add tickets. Continue stays off until you have at least one ticket.','The next screen lists each fare, the quantity and the total before you pay. Leaving that screen does not clear your selection.','Fares are sample prices for the prototype, not a live Calgary Transit fare table.']},
+ {title:'Refunds',keywords:'refund cancel pending status tracker history',steps:['Refunds need an account, so log in first. Tickets bought as a guest cannot be refunded in the app. Please contact Calgary Transit customer service','Open Tickets, then Ticket history & refunds, or tap Request refund on a ticket under Ready to board.','Tickets you bought and have not used can be refunded, and so can a pass that has not been activated yet. Once a pass is active it cannot be refunded. A ticket that is already in a refund is not listed.','Step 1: choose the ticket and tap Continue. Step 2: check the ticket, purchase date, where the money goes and the amount, then tap Submit refund request.','After you submit, the ticket cannot be used to board. The Request submitted screen shows the status tracker. Tap View status in history to find it again under the Refunds tab.','The tracker shows Submitted, Approved and Refunded with dates. In this demo approval is expected in about 2 days and the money back in about 7 days, on the original payment method. A refund is never instant.']},
+ {title:'Find a route',keywords:'route plan trip saved home work places destination copy',steps:['Tap Find a route on Home, or Routes at the bottom of the screen.','Type where you are going in To. Suggestions appear as you type, so you can tap one instead of typing the full name. Leave From empty to start from My Location.','If you are logged in, tap a saved place such as Home or Work to fill in the To box, then tap Find routes. Add or change saved places under Profile, then Saved places.','You must enter a destination, and it must be a different place from From. If it is not one of the sample places, the app says so and shows sample routes to University of Calgary instead.','Compare the three sample options, including delays, and tap one to open its steps.','On the route details screen, Save route puts the trip on Home and in Notifications. It is for registered users, so guests are asked to log in first. Only one trip is kept, so saving another replaces it. Copy route copies the steps so you can paste them into a message. When logged in you can also save the destination as Home or Work.','On Home, View route reopens your saved trip and Clear trip removes it.','Times and delays are samples, not live departures.']},
+ {title:'Buy tickets',keywords:'buy purchase pay payment card apple google saved wallet decline last 4 digits guest email confirm account no account log in emailed',sections:[
+  {label:'Buy with an account',ordered:true,steps:['Log in, open Buy Tickets, choose your tickets and tap Continue.','On the summary, choose how to pay. Your saved Visa is selected for you. Apple Pay and Google Pay are demo wallets that use the saved card, and A different card lets you enter other last 4 digits.','No saved card yet? Choose Credit or debit card and enter the last 4 digits only, or save one first: Profile, then Settings, then Add a saved card. The summary also has an Add a card link.','Tap Pay, check the popup, then tap Pay now and wait while it processes.','You see a receipt with Show ticket, Save demo receipt and Done. The ticket is saved to your account under Tickets.']},
+  {label:'Buy without an account',ordered:true,steps:['Open Buy Tickets, choose your tickets and tap Continue. You do not need an account.','Type your email address in Email address and again in Confirm email address. The two must match, because your ticket and receipt are sent there.','Choose Credit or debit card and enter the last 4 digits only, or choose Apple Pay or Google Pay. The wallets are demos.','Tap Pay. If an email box is empty, the address is not valid or the two do not match, you see a message and the payment does not start. Otherwise check the popup, tap Pay now and wait while it processes.','On Payment complete, tap Open the email (demo) to see your ticket and QR code. Show ticket is only for registered users. Keep that email, because it is how you get your ticket back.']}
+ ],note:'Never type a full card number. Last 4 of 0000 is declined. Last 4 of 9999 acts like the payment service did not respond. Any other 4 digits succeeds, and a saved card ending in 0000 or 9999 behaves the same way. When a payment fails, no ticket is issued, you are not charged, and you stay on the summary to try again. After a successful payment there is no back button, so you cannot pay the same order twice. Nothing on this prototype charges a real card.'},
+ {title:'Contact',keywords:'contact phone help call 403',steps:['Calgary Transit customer service: 403-262-1000.','This prototype cannot place a call. Tap Copy 403-262-1000 below and phone them yourself.','For a lost bag, a refund on a guest ticket or an accessibility request that this app does not cover, the phone line is the right next step.']}
 ];
+function helpText(a){return a.title+' '+a.keywords+' '+(a.sections?a.sections.map(s=>s.label+' '+s.steps.join(' ')).join(' ')+' '+(a.note||''):a.steps.join(' '))}
+function helpBody(a){
+ if(!a.sections) return `<ol class="help-steps">${a.steps.map(s=>`<li>${e(s)}</li>`).join('')}</ol>`;
+ return a.sections.map(sec=>{const tag=sec.ordered?'ol':'ul';return `<strong class="help-label">${e(sec.label)}</strong><${tag} class="help-steps">${sec.steps.map(s=>`<li>${e(s)}</li>`).join('')}</${tag}>`}).join('')+(a.note?`<p class="small">${e(a.note)}</p>`:'');
+}
 const state={
  page:'home',history:[],signedIn:true,user:'river_rider',email:'rider@example.com',last4:'4242',
  routeOrigin:'',routeDestination:'',route:0,historyFilter:'All',refundTicket:'old-unused-1',
@@ -55,7 +66,7 @@ const state={
  helpQuery:'',processing:false,lastOrder:null,activeJourney:null,lastSection:'home',favEditError:'',
  favHome:'Sunalta Station',favWork:'University of Calgary',
  tickets:[
-  {id:'pass-1',title:'Adult UofC Pass — Fall 2026',category:'Adult',expiry:'Jan 1, 2027',value:0,pass:true,status:'ACTIVE',when:'Aug 15, 2026',sub:'Valid for the term'},
+  {id:'pass-1',title:'Adult UofC Pass — Fall 2026',category:'Adult',expiry:'Jan 1, 2027',value:140,pass:true,status:'INACTIVE',when:'Aug 15, 2026',sub:'Not activated yet'},
   {id:'pass-2',title:'General Monthly Pass',category:'Adult',expiry:'Dec 1, 2026',value:0,pass:true,status:'ACTIVE',when:'Nov 1, 2026',sub:'Expires Dec 1, 2026'},
   {id:'old-unused-1',title:'Adult single ticket',category:'Adult',expiry:'Unused',value:3.60,status:'UNUSED',when:'Aug 24, 2026',sub:'Purchased at 10:07 AM'},
   {id:'old-unused-2',title:'Adult single ticket',category:'Adult',expiry:'Refund in progress',value:3.75,status:'REFUND_PENDING',when:'Nov 23, 2026',sub:'Purchased at 3:46 PM'},
@@ -70,11 +81,50 @@ const state={
   {id:'r-done',ticketId:'seed-done',title:'Senior single ticket',value:2.75,status:'Refunded',submitted:'Nov 12, 2026',approved:'Nov 14, 2026',refunded:'Nov 18, 2026',expectedApprove:'Nov 14, 2026',expectedRefund:'Nov 18, 2026',method:'Visa •••• 4242'}
  ]
 };
+const MIN_PW=6;
+const START_AS_GUEST=true; // set to true to open the prototype signed out, as a first-time visitor would see it
+Object.assign(state,{loginId:'',loginFailed:false,authError:'',signupName:'',signupEmail:'',resetEmail:'',resetSent:false,draftHome:'',draftWork:'',guestTickets:[],returnTo:'',guestEmail:'',guestEmailConfirm:'',walletIds:null});
+// The sample rider is a registered account. Everything that belongs to an account (saved card, saved places,
+// tickets, refunds) lives on the account object. A guest only ever has guestTickets.
+const demoAccount={demo:true,username:state.user,email:state.email,password:'demo1234',last4:state.last4,favHome:state.favHome,favWork:state.favWork,tickets:state.tickets,refunds:state.refunds};
+state.accounts=[demoAccount];
+state.account=demoAccount;
 let toastTimer;
+function hasSavedCard(){return state.signedIn&&/^\d{4}$/.test(state.last4)}
+function findAccount(id){const s=String(id||'').trim().toLowerCase();return state.accounts.find(a=>a.username.toLowerCase()===s||a.email.toLowerCase()===s)}
+function syncAccount(){const a=state.account;if(!a)return;a.username=state.user;a.email=state.email;a.last4=state.last4;a.favHome=state.favHome;a.favWork=state.favWork}
+function loadAccount(a){
+ state.account=a;state.signedIn=true;state.user=a.username;state.email=a.email;state.last4=a.last4;state.favHome=a.favHome;state.favWork=a.favWork;
+ state.tickets=a.tickets;state.refunds=a.refunds;state.activeJourney=a.journey||null;
+ state.activeTicket='';const b=boardable();state.activeTicket=b?b.id:'';
+ const r=state.tickets.find(refundable);state.refundTicket=r?r.id:'';
+ state.historyFilter='All';state.payError='';state.otherLast4='';state.payMethod=hasSavedCard()?'saved':'other';
+}
+function leaveAccount(){if(state.account) state.account.journey=state.activeJourney;state.activeJourney=null;state.notificationsRead=state.notificationsRead.filter(id=>id!=='journey');
+ state.account=null;state.signedIn=false;state.user='';state.email='';state.last4='';state.favHome='';state.favWork='';
+ state.tickets=state.guestTickets;state.refunds=[];
+ state.activeTicket='';const b=boardable();state.activeTicket=b?b.id:'';
+ state.refundTicket='';state.historyFilter='All';state.payError='';state.otherLast4='';state.payMethod='other';
+}
+function payMethods(){
+ if(hasSavedCard()) return [{id:'saved',label:'Saved Visa •••• '+state.last4,sub:'Selected by default'},{id:'apple',label:'Apple Pay',sub:'Demo wallet, uses the saved card'},{id:'google',label:'Google Pay',sub:'Demo wallet, uses the saved card'},{id:'other',label:'A different card',sub:'Last 4 digits only'}];
+ return [{id:'other',label:'Credit or debit card',sub:'Last 4 digits only'},{id:'apple',label:'Apple Pay',sub:'Demo wallet on this device'},{id:'google',label:'Google Pay',sub:'Demo wallet on this device'}];
+}
+function canScan(t){return !!t&&(t.status==='ACTIVE'||t.status==='UNUSED')&&!refundFor(t.id)}
+function isInactivePass(t){return !!t&&!!t.pass&&t.status==='INACTIVE'&&!refundFor(t.id)}
+function canShow(t){return canScan(t)||isInactivePass(t)}
+function walletList(){const ids=state.walletIds;return state.tickets.filter(canShow).filter(t=>!ids||ids.includes(t.id))}
+function scanControl(t,full){const cls=full?' full':'';const mt=full?'margin-top:12px;':'';if(isInactivePass(t)) return `<button type="button" class="pill-btn${cls}" style="${mt}" data-action="activate-pass" data-ids="${e(t.id)}">Activate</button>`;if(t.pass&&canScan(t)) return `<button type="button" class="pill-btn${cls}" disabled aria-disabled="true" style="${mt}opacity:1;background:#e7f6ec;color:#087a32;cursor:default">Active</button>`;if(canScan(t)) return `<button type="button" class="pill-btn${cls}" style="${mt}" data-action="scan-ticket" data-ids="${e(t.id)}">Scanned (demo)</button>`;return ''}
+function readyTickets(){return state.tickets.filter(canShow)}
+function validText(t){if(t.status==='INACTIVE') return 'Not active yet. Activate it to use it.';if(t.pass) return 'Valid until '+t.expiry;if(/^Today, /.test(t.expiry)) return 'Valid '+t.expiry.replace('Today, ','until ');return t.status==='UNUSED'?'Unused · '+t.sub:statusWord(t)}
+function afterAuth(){const dest=state.returnTo||'profile';state.returnTo='';state.history=dest==='ticket-summary'?['ticket-buy']:[];state.page=dest}
+function ensureMethod(){const ok=payMethods().map(m=>m.id);if(!ok.includes(state.payMethod)) state.payMethod=ok[0]}
+function authFail(msg,field){state.authError=msg;render(false);if(field){const el=document.querySelector('[name="'+field+'"]');if(el) el.focus()}}
+if(START_AS_GUEST) leaveAccount();
 function ticketById(id){return state.tickets.find(t=>t.id===id)}
 function refundFor(id){return state.refunds.find(r=>r.ticketId===id)}
-function refundable(t){return !!t && !t.pass && t.value>0 && (t.status==='UNUSED'||t.status==='ACTIVE') && !refundFor(t.id)}
-function boardable(){return [ticketById(state.activeTicket),...state.tickets].find(t=>t&&(t.status==='ACTIVE'||t.status==='UNUSED'))}
+function refundable(t){return state.signedIn && !!t && t.value>0 && !refundFor(t.id) && ((!t.pass&&(t.status==='UNUSED'||t.status==='ACTIVE'))||(t.pass&&t.status==='INACTIVE'))}
+function boardable(){return [ticketById(state.activeTicket),...state.tickets].find(canScan)}
 function buildRoutes(dest){
  const d=dest||'your stop';
  return [
@@ -88,29 +138,34 @@ function sectionOf(p){
  if(p==='notifications') return state.lastSection||'home';
  let s='home';
  if(p.startsWith('route')) s='routes';
- else if(p==='ticket-buy'||p==='ticket-summary'||p==='ticket-success') s='buy';
+ else if(p==='ticket-buy'||p==='ticket-summary'||p==='ticket-success'||p==='ticket-email'||(p==='ticket-wallet'&&state.walletIds)) s='buy';
  else if(p.startsWith('ticket')||p.startsWith('refund')) s='tickets';
- else if(['profile','signup','login','settings','change-card','edit-info','help','saved-places'].includes(p)) s='profile';
+ else if(['profile','signup','login','settings','change-card','edit-info','saved-places','reset','reset-new'].includes(p)) s='profile';
  state.lastSection=s;
  return s;
 }
 function go(page){
  state.history.push(state.page);state.page=page;state.modal=false;state.popup=null;
  if(page!=='ticket-summary') state.payError='';
+ state.authError='';state.loginFailed=false;
+ if(page==='saved-places'){state.draftHome=state.favHome;state.draftWork=state.favWork;state.favEditError=''}
  render();
 }
 function homeReset(){state.history=[];state.page='home';state.modal=false;state.popup=null;state.processing=false;state.payError='';render()}
 function back(){
  if(state.page==='ticket-success'||state.page==='refund-submitted'){homeReset();return}
  if(state.page==='route-options') state.routeError='';
- state.page=state.history.pop()||'home';state.modal=false;state.popup=null;render();
+ state.page=state.history.pop()||'home';state.modal=false;state.popup=null;state.authError='';state.loginFailed=false;render();
 }
 function toast(message){state.toast=message;render(false);clearTimeout(toastTimer);toastTimer=setTimeout(()=>{state.toast='';render(false)},3200)}
 function total(){return FARES.reduce((sum,x)=>sum+(state.qty[x.id]||0)*x.price,0)}
-function methodLast4(){return state.payMethod==='other'?state.otherLast4.trim():state.last4}
+function methodLast4(){
+ if(state.payMethod==='other') return state.otherLast4.trim();
+ return hasSavedCard()?state.last4:'4242'; // guests and card-less accounts use a demo wallet card
+}
 function methodLabel(){
- if(state.payMethod==='apple') return 'Apple Pay · Visa •••• '+state.last4;
- if(state.payMethod==='google') return 'Google Pay · Visa •••• '+state.last4;
+ if(state.payMethod==='apple') return hasSavedCard()?'Apple Pay · Visa •••• '+state.last4:'Apple Pay (demo wallet)';
+ if(state.payMethod==='google') return hasSavedCard()?'Google Pay · Visa •••• '+state.last4:'Google Pay (demo wallet)';
  if(state.payMethod==='other') return 'Card •••• '+state.otherLast4.trim();
  return 'Saved Visa •••• '+state.last4;
 }
@@ -120,7 +175,7 @@ function notices(){
   const j=state.activeJourney;
   list.push({id:'journey',date:'Today',title:'Current trip',text:`${j.origin} to ${j.destination}. About ${j.minutes} minutes. ${j.delayText||'No delay on this sample route.'}`,time:'Now'});
  }
- return list.concat(BASE_NOTICES);
+ return list.concat(BASE_NOTICES.filter(n=>!n.account||(state.account&&state.account.demo)));
 }
 function unreadCount(){return notices().filter(n=>!state.notificationsRead.includes(n.id)).length}
 function matches(q){
@@ -130,6 +185,7 @@ function matches(q){
 }
 function statusWord(t){
  if(refundFor(t.id)) return refundFor(t.id).status;
+ if(t.status==='INACTIVE') return 'Inactive';
  if(t.status==='ACTIVE') return 'Active';
  if(t.status==='UNUSED') return 'Unused';
  if(t.status==='USED') return 'Used';
@@ -154,26 +210,31 @@ function nav(){
 }
 function statusbar(){return `<div class="statusbar" aria-hidden="true"><span>8:24</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="battery"><i style="width:70%"></i></span></span></div>`}
 function header(){
- const titles={home:'SwiftLift','route-search':'Find a route','route-options':'Route options','route-detail':'Route details','ticket-home':'Tickets','ticket-view':'Your ticket','ticket-buy':'Buy Tickets','ticket-summary':'Purchase summary','ticket-success':'Payment complete',profile:'Profile',signup:'Sign up',login:'Log in',settings:'Settings','change-card':'Payment card','edit-info':'Edit profile',notifications:'Notifications','ticket-history':'Ticket history','refund-select':'Refund ticket','refund-review':'Review refund','refund-submitted':'Refund submitted',help:'Help', 'saved-places':'Saved places'};
+ const titles={home:'SwiftLift','route-search':'Find a route','route-options':'Route options','route-detail':'Route details','ticket-home':'Tickets','ticket-view':'Your ticket','ticket-wallet':'Show ticket','ticket-email':'Your email','ticket-buy':'Buy Tickets','ticket-summary':'Purchase summary','ticket-success':'Payment complete',profile:'Profile',signup:'Sign up',login:'Log in','reset':'Reset password','reset-new':'New password',settings:'Settings','change-card':'Payment card','edit-info':'Edit profile',notifications:'Notifications','ticket-history':'Ticket history','refund-select':'Refund ticket','refund-review':'Review refund','refund-submitted':'Refund submitted',help:'Help', 'saved-places':'Saved places'};
  const page=state.page;
  const noBack=new Set(['home','ticket-home','profile','ticket-success','refund-submitted']);
  const n=unreadCount();
  return `<header class="topbar">${noBack.has(page)?'':`<button class="icon-btn back" aria-label="Go back" data-action="back">${ico('left',23)}</button>`}<div class="page-title">${e(titles[page]||'SwiftLift')}</div><button class="icon-btn bell" data-page="notifications" aria-label="Notifications${n?`, ${n} unread`:''}">${ico('bell',22)}${n?`<span class="badge">${n}</span>`:''}</button></header>`;
 }
 function placeChips(){
- return `<div class="chips"><span class="chip-label">Saved places</span><button type="button" class="chip" data-action="use-fav" data-fav="home">Home · ${e(state.favHome)}</button><button type="button" class="chip" data-action="use-fav" data-fav="work">Work · ${e(state.favWork)}</button><button type="button" class="chip" data-page="saved-places">Edit</button></div>`;
+ if(!state.signedIn) return '';
+ const chips=[];
+ if(state.favHome) chips.push(`<button type="button" class="chip" data-action="use-fav" data-fav="home">Home · ${e(state.favHome)}</button>`);
+ if(state.favWork) chips.push(`<button type="button" class="chip" data-action="use-fav" data-fav="work">Work · ${e(state.favWork)}</button>`);
+ return `<div class="chips"><span class="chip-label">Saved places</span>${chips.join('')}<button type="button" class="chip" data-page="saved-places">${chips.length?'Edit':'Add Home and Work'}</button></div>`;
 }
 function home(){
- const t=boardable();
+ const ready=state.signedIn?readyTickets():[];
  const j=state.activeJourney;
  return `<section class="home-main">
  <button class="home-alert" data-page="notifications"><span class="alert-icon">${ico('alert',28)}</span><span class="grow"><span class="sample-tag">Sample alert</span><strong style="font-size:15px">Routes 2 and 36 are delayed</strong><span class="small">About 10 minutes. Tap for details.</span></span><span class="accent">${ico('right',20)}</span></button>
  ${j?`<div class="journey"><span class="sample-tag">Current trip</span><strong>${e(j.origin)} → ${e(j.destination)}</strong><div class="small" style="margin-top:4px">About ${j.minutes} minutes. ${e(j.delayText||'No delay on this sample route.')}</div><div class="row"><button type="button" class="pill-btn" data-action="open-journey">View route</button><button type="button" class="pill-btn outline" data-action="clear-trip-ask">Clear trip</button></div></div>`:''}
- ${t&&(t.status==='ACTIVE'||t.status==='UNUSED')?`<button class="show-ticket-bar" data-action="show-active"><span class="accent">${ico('ticket',26)}</span><span class="grow"><span class="sample-tag">Shortcut</span><strong>Show ticket</strong><span class="small">${e(t.title)} · ${e(t.expiry)}</span></span>${ico('right',18)}</button>`:''}
+ ${ready.length?`<button class="show-ticket-bar" data-action="show-active"><span class="accent">${ico('ticket',26)}</span><span class="grow"><span class="sample-tag">Shortcut</span><strong>Show ticket</strong><span class="small">${ready.length===1?e(ready[0].title):ready.length+' tickets ready to scan'}</span></span>${ico('right',18)}</button>`:''}
  ${entryCard('map','Find a route','route-search')}
  ${entryCard('cart','Buy Tickets','ticket-buy')}
  ${entryCard('user','Profile','profile')}
- <p class="tiny" style="margin:4px 2px 0">Shortcuts below fill a saved place so you do not retype it.</p>
+ ${entryCard('help','Help','help')}
+ ${state.signedIn?`<p class="tiny" style="margin:4px 2px 0">Shortcuts below fill a saved place so you do not retype it.</p>`:''}
  ${placeChips()}
  </section>`;
 }
@@ -215,26 +276,29 @@ function routeDetail(){
  <div class="step-card card"><span class="stepnum">3</span><span class="grow">${e(r.service)} to ${e(state.routeDestination||'your stop')}</span><span class="step-time">${r.last} min</span></div>
  <div class="route-detail-buttons"><button class="pill-btn" data-action="save-route">Save route</button><button class="pill-btn light" data-action="copy-route">Copy route</button></div>
  <div class="route-detail-buttons"><button class="pill-btn outline" data-nav="home">Home</button><button class="pill-btn" data-page="ticket-buy">Buy Tickets</button></div>
- <button class="text-btn" data-action="save-dest" data-fav="home">Save “${e(state.routeDestination)}” as Home</button>
- <button class="text-btn" data-action="save-dest" data-fav="work">Save “${e(state.routeDestination)}” as Work</button>
+ ${state.signedIn?`<button class="text-btn" data-action="save-dest" data-fav="home">Save “${e(state.routeDestination)}” as Home</button>`:''}
+ ${state.signedIn?`<button class="text-btn" data-action="save-dest" data-fav="work">Save “${e(state.routeDestination)}” as Work</button>`:''}
  </div>`;
 }
 function ticketHome(){
- const active=state.tickets.filter(t=>t.status==='ACTIVE'||t.status==='UNUSED');
+ const active=state.tickets.filter(canScan);const inactive=state.tickets.filter(isInactivePass);
  return `<div class="pad">${tip('<strong>Show ticket</strong> is also on Home, so you can board without opening Profile.')}
+ 
  ${entryCard('history','Ticket history & refunds','ticket-history')}
  ${entryCard('cart','Buy Tickets','ticket-buy')}
  <h2 class="section-red">Ready to board</h2>
+ ${active.length||inactive.length?'':'<p class="small muted">No tickets yet. Tap Buy Tickets to get one.</p>'}
  ${active.map(t=>`<div class="card" style="padding:12px;margin-bottom:10px"><button class="ticket-mini" style="width:100%;margin:0;box-shadow:none" data-action="view-ticket" data-id="${e(t.id)}"><span class="minibody"><strong>${e(t.title)}</strong><p>${e(statusWord(t))} · ${e(t.sub)}</p><div class="expiry">${t.value?money(t.value)+' · ':''}${e(t.expiry)}</div></span><span class="chev">${ico('right',22)}</span></button>${refundable(t)?`<button class="text-btn" data-action="start-refund" data-id="${t.id}">Request refund</button>`:''}</div>`).join('')}
- <p class="hint">Demo tickets only. They are not valid for travel.</p></div>`;
+ ${inactive.length?`<h2 class="section-red" style="margin-top:18px">Needs activation</h2>${inactive.map(t=>`<div class="card" style="padding:12px;margin-bottom:10px"><strong>${e(t.title)}</strong><p class="small" style="margin:6px 0 4px">Inactive · ${e(t.sub)}</p><div class="small accent">${money(t.value)} · valid until ${e(t.expiry)} once activated</div><div class="row" style="margin-top:10px;flex-wrap:wrap"><button type="button" class="pill-btn" data-action="activate-pass" data-ids="${e(t.id)}">Activate</button>${refundable(t)?`<button type="button" class="pill-btn outline" data-action="start-refund" data-id="${e(t.id)}">Request refund</button>`:''}</div></div>`).join('')}`:''}<p class="hint">Demo tickets only. They are not valid for travel.</p></div>`;
 }
 function qrTicket(){
  const found=ticketById(state.activeTicket)||state.tickets[0];
- const blocked=found.status==='REFUNDED'||found.status==='REFUND_PENDING'||found.status==='USED'||found.status==='EXPIRED';
- return `<div class="pad">${blocked?errBox('This ticket cannot be shown for boarding. Status: '+statusWord(found)+'. Pick an active ticket or buy another.'):''}
- <div class="qr-panel"><div class="qr-white"><strong>Show ticket</strong><div class="small" style="color:#333;margin-top:4px">${e(found.title)}</div><img src="${QR_IMAGE}" alt="Demo QR code. Not valid for transit."/><div class="demo-mark">Demo QR — not valid for transit</div></div><div class="qr-valid">${blocked?'Not valid to board':'Valid until 9:24 PM · sample'}</div></div>
+ if(!found) return `<div class="pad"><p class="bodycopy">You do not have a ticket to show yet.</p><button class="pill-btn full" data-nav="ticket-buy">Buy Tickets</button></div>`;
+ const blocked=!canScan(found);
+ return `<div class="pad">${blocked?errBox(isInactivePass(found)?'This pass is not active yet. Tap Activate to use it.':'This ticket cannot be shown for boarding. Status: '+statusWord(found)+'. Pick an active ticket or buy another.'):''}
+ <div class="qr-panel"><div class="qr-white"><strong>Show ticket</strong><div class="small" style="color:#333;margin-top:4px">${e(found.title)}</div><img src="${QR_IMAGE}" alt="Demo QR code. Not valid for transit."/><div class="demo-mark">Demo QR — not valid for transit</div></div><div class="qr-valid">${blocked?'Not valid to board':validText(found)+' · sample'}</div></div>
  ${tip('Hold the code steady in front of the scanner. You do not collect a paper ticket.')}
- <div class="between" style="margin-top:8px"><button class="pill-btn outline" data-nav="ticket-home">Tickets</button><button class="pill-btn" data-nav="home">Done</button></div>
+ <div class="between" style="margin-top:8px"><button class="pill-btn outline" data-nav="ticket-home">Tickets</button>${scanControl(found,false)||'<button class="pill-btn" disabled>Scanned (demo)</button>'}</div>
  </div>`;
 }
 function ticketBuy(){
@@ -244,15 +308,18 @@ function ticketBuy(){
  <button class="pill-btn full" data-action="continue-order" ${total()===0?'disabled':''}>Continue</button></div>`;
 }
 function purchaseSummary(){
+ ensureMethod();
  const lines=FARES.filter(f=>state.qty[f.id]>0);
  return `<div class="pad"><h3 class="section-title">Your tickets</h3><div class="summary-box-card">${lines.map(f=>`<div class="summary-line"><div><strong>${e(f.label)}</strong><div class="small muted">${state.qty[f.id]} × ${money(f.price)}</div></div><b>${money(state.qty[f.id]*f.price)}</b></div>`).join('')}<div class="summary-line summary-total"><span>Total</span><span>${money(total())}</span></div></div>
+ ${state.signedIn?'':`<h3 class="section-title">Where should we send your ticket?</h3><label class="field-label" for="guest-email">Email address</label><input id="guest-email" class="field" data-bind="guestEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" value="${e(state.guestEmail)}" aria-describedby="guest-email-hint"/><label class="field-label" for="guest-email-confirm" style="margin-top:12px">Confirm email address</label><input id="guest-email-confirm" class="field" data-bind="guestEmailConfirm" type="email" inputmode="email" autocomplete="off" placeholder="Retype your email address" value="${e(state.guestEmailConfirm)}"/><p id="guest-email-hint" class="tiny">We email your ticket and receipt here. No account needed. Check the spelling, because this email is how you get your ticket back.</p>`}
  <h3 class="section-title">How do you want to pay?</h3>
- <p class="small">This demo never asks for a full card number and does not charge a real card.</p>
- ${[['saved','Saved Visa •••• '+state.last4,'Selected by default'],['apple','Apple Pay','Demo wallet, uses the saved card'],['google','Google Pay','Demo wallet, uses the saved card'],['other','A different card','Last 4 digits only']].map(([id,label,sub])=>`<button type="button" class="pay-choice ${state.payMethod===id?'chosen':''}" data-action="pay-method" data-method="${id}" role="radio" aria-checked="${state.payMethod===id}"><span class="radio-dot"></span><span class="grow"><strong>${e(label)}</strong><div class="tiny muted">${e(sub)}</div></span></button>`).join('')}
+ <p class="small">This demo never asks for a full card number and does not charge a real card.</p>${state.signedIn&&!hasSavedCard()?tip('Save a card to your account to check out faster next time. <button type="button" class="inline-link" data-page="change-card">Add a card</button>'):''}
+ ${payMethods().map(({id,label,sub})=>`<button type="button" class="pay-choice ${state.payMethod===id?'chosen':''}" data-action="pay-method" data-method="${id}" role="radio" aria-checked="${state.payMethod===id}"><span class="radio-dot"></span><span class="grow"><strong>${e(label)}</strong><div class="tiny muted">${e(sub)}</div></span></button>`).join('')}
  ${state.payMethod==='other'?`<label class="field-label" for="last4">Last 4 digits</label><input id="last4" class="field" data-bind="otherLast4" inputmode="numeric" maxlength="4" placeholder="4242" value="${e(state.otherLast4)}" aria-describedby="card-hint"/><p id="card-hint" class="tiny">Use 0000 to preview a decline, or 9999 to preview a timeout. Any other 4 digits succeeds.</p>`:''}
  ${errBox(state.payError)}
  <button class="pill-btn full" data-action="pay" ${total()===0?'disabled':''}>Pay ${money(total())}</button>
  <button class="text-btn" style="width:100%" data-action="back">Back to tickets</button>
+ ${state.signedIn?'':perksCard('ticket-summary')}
  <p class="screen-note">Leaving this screen does not clear the tickets you selected.</p></div>`;
 }
 function success(){
@@ -260,39 +327,63 @@ function success(){
  if(!o) return `<div class="pad"><p>No payment to show.</p><button class="pill-btn full" data-nav="home">Home</button></div>`;
  return `<div class="pad"><div class="success-circle">${ico('check',48,2)}</div><div class="success-title">Payment complete</div><p class="success-sub">Demo only. You were not charged. This screen has no back button, so you cannot pay this order twice.</p>
  <div class="softcard" style="margin:16px 0"><strong class="small">Receipt</strong>${o.lines.map(f=>`<div class="summary-line"><span>${e(f.label)} · ${f.qty} × ${money(f.price)}</span><b>${money(f.qty*f.price)}</b></div>`).join('')}<div class="summary-line summary-total"><span>Total</span><span>${money(o.total)}</span></div><div class="tiny" style="margin-top:8px">${e(o.method)} · ${e(o.when)}</div></div>
- <div class="column" style="gap:10px"><button class="pill-btn full" data-action="open-new-ticket">Show ticket</button><button class="pill-btn outline full" data-action="receipt">Save demo receipt</button><button class="pill-btn light full" data-nav="home">Done</button></div></div>`;
+ ${o.guest?tip('<strong>Ticket emailed.</strong> We sent your ticket and receipt to <strong>'+e(o.email)+'</strong>. Keep that email: it is how you get your ticket back later.'):tip('Saved to your account. You can find it any time in Tickets.')}
+ <div class="column" style="gap:10px">${o.guest?'':'<button class="pill-btn full" data-action="open-new-ticket">Show ticket</button>'}${o.guest?'<button class="pill-btn full" data-action="open-email">Open the email (demo)</button>':''}<button class="pill-btn outline full" data-action="receipt">Save demo receipt</button><button class="pill-btn light full" data-nav="home">Done</button></div>${o.guest?perksCard(''):''}</div>`;
 }
 function profile(){
- if(!state.signedIn) return `<div class="auth-intro"><div class="profile-icon">${ico('user',28)}</div><strong>Your SwiftLift account</strong><p class="small">Log in to use your saved card and the same ticket history. You can still find a route and buy a ticket with a different demo card.</p></div><div class="auth-actions"><button class="pill-btn full" data-page="login">Log in</button><button class="text-btn" data-page="signup">Create an account</button></div>`;
+ if(!state.signedIn) return `<div class="auth-intro"><div class="profile-icon">${ico('user',28)}</div><strong>Your SwiftLift account</strong><p class="small">Log in to use your saved card, saved places, saved trips and ticket history. You do not need an account to find a route or buy a ticket.</p></div><div class="auth-actions"><button class="pill-btn full" data-page="login">Log in</button><button class="text-btn" data-page="signup">Create an account</button><button class="text-btn" data-nav="ticket-buy">Buy a ticket without an account</button></div>`;
  return `<div class="profile-user">${ico('user',28)}<div><strong>${e(state.user)}</strong><div class="tiny">${e(state.email)} · sample account</div></div></div><div class="profile-links">
  ${entryCard('history','Ticket history & refunds','ticket-history')}
- ${entryCard('help','Help','help')}
  ${entryCard('star','Saved places','saved-places')}
  ${entryCard('settings','Settings','settings')}
- </div><div class="saved-card"><div class="tiny">Saved payment card</div><strong>Visa •••• ${e(state.last4)}</strong><div class="tiny">Used automatically at checkout. Expires 08/29.</div></div>`;
+ </div><div class="saved-card"><div class="tiny">Saved payment card</div>${hasSavedCard()?`<strong>Visa •••• ${e(state.last4)}</strong><div class="tiny">Used automatically at checkout. Expires 08/29.</div>`:`<strong>No saved card yet</strong><div class="tiny">Add one in Settings to check out faster.</div>`}</div>`;
 }
-function signup(){return `<form class="auth-form" data-form="signup"><p class="small">Create a sample account. No data is sent to a server.</p>${errBox(state.payError)}<label class="field-label">Username</label><input class="field" name="username" required placeholder="river_rider"/><label class="field-label">Email</label><input class="field" name="email" type="email" required placeholder="name@example.com"/><label class="field-label">Password</label><input class="field" name="password" type="password" required minlength="4" placeholder="At least 4 characters"/><button class="pill-btn full" type="submit">Create account</button><button class="text-btn" type="button" data-page="login" style="width:100%">Already have an account? Log in</button></form>`}
-function login(){return `<form class="auth-form" data-form="login"><p class="small">Sample account: <strong>river_rider</strong>. Password: <strong>demo1234</strong>, or any password of 4 or more characters.</p>${errBox(state.payError)}<label class="field-label">Username</label><input class="field" name="username" autocomplete="username" placeholder="river_rider"/><label class="field-label">Password</label><input class="field" name="password" type="password" autocomplete="current-password" placeholder="demo1234"/><button class="pill-btn full" type="submit">Log in</button><button class="text-btn" type="button" data-page="signup" style="width:100%">Need an account? Sign up</button></form>`}
+function buyAsGuest(){return `<div class="softcard" style="margin-top:16px"><strong class="small">Just visiting?</strong><div class="small" style="margin:4px 0 10px">You do not need an account to buy a ticket. Pay with a card or a wallet and your ticket is ready straight away.</div><button type="button" class="pill-btn outline" style="margin-top:0" data-nav="ticket-buy">Buy a ticket without an account</button></div>`}
+function perksList(){return `<ul class="help-steps"><li><strong>In-App refunds</strong> for unused single tickets</li><li><strong>Saved places</strong> for Home and Work when you plan a route</li><li><strong>Saved trips</strong> with Save route, so your current trip stays on Home and in Notifications</li><li><strong>A saved payment card</strong> so checkout takes one tap</li><li><strong>Your tickets in the app</strong>, with history and a Show ticket shortcut on Home</li></ul>`}
+function perksCard(back){const b=e(back||'');return `<div class="softcard" style="margin:14px 0"><strong class="small">Why create an account?</strong>${perksList()}<div class="row" style="margin-top:10px;flex-wrap:wrap"><button type="button" class="pill-btn" style="margin-top:0" data-action="go-auth" data-to="signup" data-back="${b}">Create an account</button><button type="button" class="text-btn" data-action="go-auth" data-to="login" data-back="${b}">Log in</button></div></div>`}
+function authRequired(){return `<div class="pad"><div class="tip"><strong>Log in to use this.</strong> Saved cards, saved places, saved trips and account settings belong to a registered account.</div><div class="column" style="gap:10px"><button class="pill-btn full" data-action="go-auth" data-to="login" data-back="${e(state.page)}">Log in</button><button class="pill-btn outline full" data-action="go-auth" data-to="signup" data-back="${e(state.page)}">Create an account</button></div></div>`}
+function ticketGate(){return `<div class="pad"><div class="profile-user" style="margin:6px 0 10px">${ico('ticket',28)}<div><strong>Log in to see your tickets</strong><div class="tiny">Ticket list, history and refunds live in your account.</div></div></div><div class="column" style="gap:10px"><button class="pill-btn full" data-action="go-auth" data-to="login" data-back="ticket-home">Log in</button><button class="pill-btn outline full" data-action="go-auth" data-to="signup" data-back="ticket-home">Create an account</button></div>${tip('<strong>Bought a ticket as a guest?</strong> Open the email we sent you. Your ticket and QR code are in it.')}${perksCard('ticket-home')}<button class="text-btn" style="width:100%" data-nav="ticket-buy">Buy a ticket without an account</button></div>`}
+function qrCard(title,sub,ctl){return `<section class="card" style="margin-bottom:16px;overflow:hidden"><div style="background:var(--red);color:#fff;padding:12px 14px"><strong>${e(title)}</strong><div class="small">${e(sub)}</div></div><div style="padding:14px;text-align:center"><img src="${QR_IMAGE}" alt="Demo QR code for ${e(title)}. Not valid for transit." style="display:block;width:100%;max-width:200px;margin:0 auto;image-rendering:pixelated"/><div class="demo-mark">Demo QR — not valid for transit</div>${ctl||''}</div></section>`}
+function ticketWallet(){
+ const ids=state.walletIds;
+ const list=walletList();
+ if(!list.length) return `<div class="pad"><p class="bodycopy">You have no unused tickets right now.</p><button class="pill-btn full" data-nav="ticket-buy">Buy Tickets</button></div>`;
+ return `<div class="pad"><p class="small">Hold a code steady in front of the scanner.${list.length>1?' Scroll to see your other '+(list.length-1)+(list.length>2?' tickets.':' ticket.'):''}</p>${list.map(t=>qrCard(t.title,validText(t),scanControl(t,true))).join('')}<p class="screen-note">Demo only. Tap Scanned (demo) under a ticket after the scanner reads it, and that ticket becomes used. A pass that is not active shows an Activate button. An active pass shows a greyed Active label, because it can be scanned again.</p></div>`;
+}
+function ticketEmail(){
+ const o=state.lastOrder;
+ if(!o||!o.email) return `<div class="pad"><p class="bodycopy">There is no email to show.</p><button class="pill-btn full" data-nav="home">Home</button></div>`;
+ return `<div class="pad"><div class="softcard small" style="margin-bottom:12px"><div><strong>From:</strong> SwiftLift tickets</div><div><strong>To:</strong> ${e(o.email)}</div><div><strong>Subject:</strong> Your SwiftLift ticket${o.lines.length>1?'s':''} and receipt</div></div><p class="bodycopy">Thanks for riding with SwiftLift. Hold the code in front of the scanner when you board. Keep this email, because it is how you get your ticket back.</p>${o.lines.map(l=>qrCard((l.qty>1?l.qty+' × ':'')+l.label+(l.qty>1?' tickets':' ticket'),money(l.qty*l.price)+' · Valid until 9:24 PM')).join('')}<div class="summary-line summary-total"><span>Total paid</span><span>${money(o.total)}</span></div><p class="screen-note">Demo email. Not a real message and not valid for travel.</p><button class="pill-btn outline full" data-action="back">Back</button></div>`;
+}
+function signup(){return `<form class="auth-form" data-form="signup" novalidate><p class="small">Create a sample account to keep a saved card, saved places, saved trips and your tickets. No data is sent to a server.</p>${errBox(state.authError)}<label class="field-label" for="su-user">Username</label><input id="su-user" class="field" name="username" data-bind="signupName" autocomplete="username" placeholder="river_rider" value="${e(state.signupName)}"/><label class="field-label" for="su-email">Email</label><input id="su-email" class="field" name="email" type="email" data-bind="signupEmail" autocomplete="email" placeholder="name@example.com" value="${e(state.signupEmail)}"/><label class="field-label" for="su-pw">Password</label><input id="su-pw" class="field" name="password" type="password" autocomplete="new-password" placeholder="At least ${MIN_PW} characters"/><button class="pill-btn full" type="submit">Create account</button><button class="text-btn" type="button" data-page="login" style="width:100%">Already have an account? Log in</button>${buyAsGuest()}</form>`}
+function login(){
+ const err=state.authError;
+ return `<form class="auth-form" data-form="login" novalidate><p class="small">Log in to use your saved card, saved places, saved trips and tickets. Sample account: <strong>river_rider</strong> with password <strong>demo1234</strong>.</p>${errBox(err)}${state.loginFailed?`<div class="row" style="flex-wrap:wrap;margin:0 0 4px"><button type="button" class="pill-btn outline" style="margin-top:0" data-action="forgot">Reset your password</button><button type="button" class="text-btn" data-page="signup">Create an account</button></div>`:''}<label class="field-label" for="li-user">Username or email</label><input id="li-user" class="field" name="username" data-bind="loginId" autocomplete="username" placeholder="river_rider or rider@example.com" value="${e(state.loginId)}" ${err?'aria-invalid="true"':''}/><label class="field-label" for="li-pw">Password</label><input id="li-pw" class="field" name="password" type="password" autocomplete="current-password" placeholder="Your password" ${err?'aria-invalid="true"':''}/><button class="pill-btn full" type="submit">Log in</button><button class="text-btn" type="button" data-action="forgot" style="width:100%">Forgot your password?</button><button class="text-btn" type="button" data-page="signup" style="width:100%">Need an account? Sign up</button>${buyAsGuest()}</form>`;
+}
+function resetPage(){
+ if(state.resetSent) return `<div class="pad"><div class="success-circle" style="width:64px;height:64px;margin:8px auto 14px">${ico('mail',30,2)}</div><div class="success-title">Check your email</div><p class="bodycopy" style="text-align:center;margin:10px 0">If there is an account for <strong>${e(state.resetEmail)}</strong>, we have sent a link to choose a new password. It can take a few minutes, so check your spam folder too.</p><p class="small muted" style="text-align:center">Prototype: no email is really sent.</p><div class="column" style="gap:10px;margin-top:14px"><button class="pill-btn full" data-action="open-reset-link">Open the reset email (demo)</button><button class="pill-btn outline full" data-action="reset-again">Use a different email</button><button class="text-btn" data-page="login">Back to log in</button></div></div>`;
+ return `<form class="auth-form" data-form="reset" novalidate><p class="small">Enter the email you signed up with and we will send you a link to choose a new password.</p>${errBox(state.authError)}<label class="field-label" for="rs-email">Email</label><input id="rs-email" class="field" name="email" type="email" data-bind="resetEmail" autocomplete="email" placeholder="name@example.com" value="${e(state.resetEmail)}"/><button class="pill-btn full" type="submit">Send reset link</button><button class="text-btn" type="button" data-page="login" style="width:100%">Back to log in</button></form>`;
+}
+function resetNewPage(){return `<form class="auth-form" data-form="resetnew" novalidate><p class="small">Choose a new password for <strong>${e(state.resetEmail)}</strong>. Use at least ${MIN_PW} characters.</p>${errBox(state.authError)}<label class="field-label" for="rn-pw">New password</label><input id="rn-pw" class="field" name="password" type="password" autocomplete="new-password"/><label class="field-label" for="rn-cf">Confirm new password</label><input id="rn-cf" class="field" name="confirm" type="password" autocomplete="new-password"/><button class="pill-btn full" type="submit">Save new password</button></form>`}
 function settings(){
  return `<div class="pad"><p class="minor-label">Display</p>
  ${switchRow('Dark mode','Easier to read at night on the platform.',state.dark,'toggle-dark')}
  ${switchRow('Larger text','Increases type across SwiftLift, including route search.',state.large,'toggle-large')}
  <p class="minor-label" style="margin-top:18px">Payment</p>
- <div class="softcard"><div class="tiny">Saved card</div><strong class="small">Visa •••• ${e(state.last4)}</strong></div>
- ${entryCard('card','Change saved card','change-card')}
+ <div class="softcard"><div class="tiny">Saved card</div><strong class="small">${hasSavedCard()?'Visa •••• '+e(state.last4):'No saved card yet'}</strong></div>
+ ${entryCard('card',hasSavedCard()?'Change saved card':'Add a saved card','change-card')}
  <p class="minor-label" style="margin-top:18px">Account</p>
  ${entryCard('edit','Edit name and email','edit-info')}
- ${entryCard('help','Help','help')}
  <button class="pill-btn outline full" data-action="ask-logout" style="margin-top:12px">Log out</button></div>`;
 }
 function changeCard(){return `<form class="pad" data-form="card"><p class="small">Enter the last 4 digits only. If you save 0000, later payments with the saved card are declined so you can preview that error. Use 4242 for a successful payment.</p>${errBox(state.payError)}<label class="field-label">Last 4 digits</label><input class="field" name="last4" inputmode="numeric" maxlength="4" placeholder="4242" required/><button class="pill-btn full" style="margin-top:16px" type="submit">Save card</button><button class="text-btn" type="button" style="width:100%" data-action="back">Cancel</button></form>`}
 function editInfo(){return `<form class="pad" data-form="edit"><p class="small">This name is only stored in the prototype on this device.</p>${errBox(state.payError)}<label class="field-label">Username</label><input class="field" name="username" required value="${e(state.user)}"/><label class="field-label">Email</label><input class="field" name="email" type="email" required value="${e(state.email)}"/><button class="pill-btn full" style="margin-top:16px" type="submit">Save</button></form>`}
-function savedPlaces(){return `<form class="pad" data-form="places"><p class="small">Save two places you use often. They show up as shortcuts on Home and on Find a route.</p>${errBox(state.favEditError)}<label class="field-label">Home</label><input class="field" data-bind="favHome" value="${e(state.favHome)}" placeholder="Sunalta Station"/><label class="field-label">Work or school</label><input class="field" data-bind="favWork" value="${e(state.favWork)}" placeholder="University of Calgary"/><button class="pill-btn full" style="margin-top:16px" type="submit">Save places</button></form>`}
+function savedPlaces(){return `<form class="pad" data-form="places"><p class="small">Save places you use often. They show up as shortcuts on Home and on Find a route whenever you are logged in. You can leave one blank.</p>${errBox(state.favEditError)}<label class="field-label">Home</label><input class="field" data-bind="draftHome" value="${e(state.draftHome)}" placeholder="Sunalta Station"/><label class="field-label">Work or school</label><input class="field" data-bind="draftWork" value="${e(state.draftWork)}" placeholder="University of Calgary"/><button class="pill-btn full" style="margin-top:16px" type="submit">Save places</button></form>`}
 function help(){
  const q=state.helpQuery.trim().toLowerCase();
- const items=HELP.filter(a=>(a.title+' '+a.keywords+' '+a.steps.join(' ')).toLowerCase().includes(q));
+ const items=HELP.filter(a=>helpText(a).toLowerCase().includes(q));
  return `<div class="pad"><label class="field-label" for="help-q">Search help</label><input id="help-q" class="field help-search" data-bind="helpQuery" placeholder="Try refund, QR, or fare" value="${e(state.helpQuery)}"/>
- ${items.length?items.map(a=>`<details class="help-item" ${q?'open':''}><summary>${e(a.title)}</summary><ol class="help-steps">${a.steps.map(s=>`<li>${e(s)}</li>`).join('')}</ol>${a.title==='Contact'?`<button type="button" class="pill-btn" data-action="copy-phone">${ico('copy',16)} Copy 403-262-1000</button>`:''}</details>`).join(''):'<p class="small">No help topics match that search. Try refund, ticket, or route, or contact 403-262-1000.</p>'}
+ ${items.length?items.map(a=>`<details class="help-item" ${q?'open':''}><summary>${e(a.title)}</summary>${helpBody(a)}${a.title==='Contact'?`<button type="button" class="pill-btn" data-action="copy-phone">${ico('copy',16)} Copy 403-262-1000</button>`:''}</details>`).join(''):'<p class="small">No help topics match that search. Try refund, ticket, or route, or contact 403-262-1000.</p>'}
  </div>`;
 }
 function notifications(){
@@ -316,14 +407,14 @@ function ticketHistory(){
  const rows=historyRows();
  return `<div class="ticket-history-tabs">${tabs.map(([id,label])=>`<button class="${state.historyFilter===id?'active':''}" data-action="history-filter" data-filter="${id}">${label}</button>`).join('')}</div>
  <div class="history-content"><p class="history-caution">${state.historyFilter==='Refunds'?'Each refund shows Submitted, Approved, and Refunded, with dates.':'This is the only ticket history. Profile opens this same list.'}</p>
- ${rows.length?rows.map(t=>{const r=refundFor(t.id);return `<article class="card" style="padding:12px;margin-bottom:12px"><div class="between"><div><strong class="small">${e(t.title)}</strong><div class="tiny">${e(t.when)} · ${e(t.sub)}</div></div><div class="hist-price">${t.value?money(t.value):''}<div class="status">${e(statusWord(t))}</div></div></div>${r?tracker(r):''}${refundable(t)?`<button class="text-btn" data-action="start-refund" data-id="${t.id}">Request refund</button>`:''}${t.status==='ACTIVE'||t.status==='UNUSED'?`<button class="text-btn" data-action="view-ticket" data-id="${t.id}">Show ticket</button>`:''}</article>`}).join(''):'<div class="no-items">Nothing in this filter.</div>'}
+ ${rows.length?rows.map(t=>{const r=refundFor(t.id);return `<article class="card" style="padding:12px;margin-bottom:12px"><div class="between"><div><strong class="small">${e(t.title)}</strong><div class="tiny">${e(t.when)} · ${e(t.sub)}</div></div><div class="hist-price">${t.value?money(t.value):''}<div class="status">${e(statusWord(t))}</div></div></div>${r?tracker(r):''}${refundable(t)?`<button class="text-btn" data-action="start-refund" data-id="${t.id}">Request refund</button>`:''}${canScan(t)?`<button class="text-btn" data-action="view-ticket" data-id="${t.id}">Show ticket</button>`:''}${isInactivePass(t)?`<button class="text-btn" data-action="activate-pass" data-ids="${t.id}">Activate</button>`:''}</article>`}).join(''):'<div class="no-items">Nothing in this filter.</div>'}
  </div>`;
 }
 function refundSelect(){
  const choices=state.tickets.filter(refundable);
  const selected=ticketById(state.refundTicket);
- return `<div class="pad"><div class="tiny muted">Step 1 of 2</div><h3 class="section-title">Choose an unused ticket</h3><p class="small">Only unused single tickets can be refunded here. Passes stay in Tickets.</p>
- ${choices.length?choices.map(t=>`<button class="refund-choice ${state.refundTicket===t.id?'chosen':''}" data-action="pick-refund" data-id="${t.id}"><span class="radio-dot"></span><span class="grow"><strong class="small">${e(t.title)}</strong><div class="tiny muted">${e(t.sub)}</div></span><strong>${money(t.value)}</strong></button>`).join(''):'<p class="small">No unused tickets are eligible. Used, expired, and in-progress refunds are hidden.</p>'}
+ return `<div class="pad"><div class="tiny muted">Step 1 of 2</div><h3 class="section-title">Choose a ticket or pass</h3><p class="small">Unused tickets and passes that have not been activated can be refunded here. Once a pass is active it cannot be refunded.</p>
+ ${choices.length?choices.map(t=>`<button class="refund-choice ${state.refundTicket===t.id?'chosen':''}" data-action="pick-refund" data-id="${t.id}"><span class="radio-dot"></span><span class="grow"><strong class="small">${e(t.title)}</strong><div class="tiny muted">${e(t.sub)}</div></span><strong>${money(t.value)}</strong></button>`).join(''):'<p class="small">Nothing is eligible for a refund. Used or expired tickets, active passes and refunds already in progress are not listed.</p>'}
  <button class="pill-btn full" data-page="refund-review" ${selected&&refundable(selected)?'':'disabled'}>Continue</button>
  <button class="text-btn" style="width:100%" data-page="ticket-history">Cancel</button></div>`;
 }
@@ -333,7 +424,7 @@ function refundReview(){
  return `<div class="pad"><div class="tiny muted">Step 2 of 2</div><h3 class="section-title">Review refund</h3>
  <div class="details-row"><span>Ticket</span><strong>${e(t.title)}</strong></div>
  <div class="details-row"><span>Purchased</span><strong>${e(t.when)}</strong></div>
- <div class="details-row"><span>Refund to</span><strong>Visa •••• ${e(state.last4)}</strong></div>
+ <div class="details-row"><span>Refund to</span><strong>${e(t.paidWith||('Visa •••• '+state.last4))}</strong></div>
  <div class="details-row"><span>Amount</span><strong>${money(t.value)}</strong></div>
  ${tip('Submitting does not mean the money is back yet. You will see Submitted, then an expected approval date and an expected completion date. The ticket cannot be used after you submit.')}
  <button class="pill-btn full" data-action="submit-refund">Submit refund request</button>
@@ -347,12 +438,14 @@ function refundSubmitted(){
 }
 function popup(){
  if(state.processing) return `<div class="logout-shade"><div class="dialog" role="status"><strong>Processing payment…</strong><p>Wait a moment. Do not tap Pay again. No ticket is issued until this finishes.</p></div></div>`;
- if(state.modal) return `<div class="logout-shade"><div class="dialog" role="dialog" aria-modal="true"><strong>Log out?</strong><p>You will need to log in again to use the saved card. Your demo tickets stay in this browser until you refresh.</p><button class="pill-btn full" data-action="logout-confirm">Log out</button><button class="text-btn" style="width:100%" data-action="close-modal">Stay logged in</button></div></div>`;
+ if(state.modal) return `<div class="logout-shade"><div class="dialog" role="dialog" aria-modal="true"><strong>Log out?</strong><p>You will go back to using SwiftLift as a guest. Your saved card, saved places, saved trip and tickets stay on your account for the next time you log in.</p><button class="pill-btn full" data-action="logout-confirm">Log out</button><button class="text-btn" style="width:100%" data-action="close-modal">Stay logged in</button></div></div>`;
  if(!state.popup) return '';
  const p=state.popup;
  return `<div class="logout-shade"><div class="dialog" role="dialog" aria-modal="true"><strong>${e(p.title)}</strong><p>${e(p.body)}</p><button class="pill-btn full" data-action="${e(p.okAction)}">${e(p.ok)}</button>${p.cancel?`<button class="text-btn" style="width:100%" data-action="close-popup">${e(p.cancel)}</button>`:''}</div></div>`;
 }
 function content(){
+ if(!state.signedIn&&['ticket-home','ticket-history','refund-select','refund-review','refund-submitted'].includes(state.page)) return ticketGate();
+ if(!state.signedIn&&['saved-places','settings','change-card','edit-info'].includes(state.page)) return authRequired();
  switch(state.page){
   case 'home': return home();
   case 'route-search': return routeSearch();
@@ -360,12 +453,16 @@ function content(){
   case 'route-detail': return routeDetail();
   case 'ticket-home': return ticketHome();
   case 'ticket-view': return qrTicket();
+  case 'ticket-wallet': return ticketWallet();
+  case 'ticket-email': return ticketEmail();
   case 'ticket-buy': return ticketBuy();
   case 'ticket-summary': return purchaseSummary();
   case 'ticket-success': return success();
   case 'profile': return profile();
   case 'signup': return signup();
   case 'login': return login();
+  case 'reset': return resetPage();
+  case 'reset-new': return resetNewPage();
   case 'settings': return settings();
   case 'change-card': return changeCard();
   case 'edit-info': return editInfo();
@@ -385,7 +482,7 @@ function render(reset){
  document.getElementById('app').innerHTML=`<div class="phone ${state.dark?'dark':''} ${state.large?'large':''}" role="application" aria-label="SwiftLift prototype">${statusbar()}${header()}<main class="screen-scroll" id="screen-scroll">${content()}</main>${nav()}${popup()}${state.toast?`<div role="status" class="toast">${e(state.toast)}</div>`:''}</div>`;
  if(!reset){const sc=document.getElementById('screen-scroll'); if(sc) sc.scrollTop=scr}
  if(state.page==='route-search') updateSuggestions();
- const titles={home:'Home','route-search':'Find a route','route-options':'Route options','route-detail':'Route details','ticket-home':'Tickets','ticket-view':'Your ticket','ticket-buy':'Buy Tickets','ticket-summary':'Purchase summary','ticket-success':'Payment complete',profile:'Profile',help:'Help',settings:'Settings','ticket-history':'Ticket history',notifications:'Notifications'};
+ const titles={home:'Home','route-search':'Find a route','route-options':'Route options','route-detail':'Route details','ticket-home':'Tickets','ticket-view':'Your ticket','ticket-wallet':'Show ticket','ticket-email':'Your email','ticket-buy':'Buy Tickets','ticket-summary':'Purchase summary','ticket-success':'Payment complete',profile:'Profile',help:'Help',settings:'Settings','ticket-history':'Ticket history',notifications:'Notifications'};
  document.title='SwiftLift — '+(titles[state.page]||'Prototype');
 }
 function updateSuggestions(){
@@ -415,10 +512,10 @@ function completePurchase(){
  const lines=FARES.filter(f=>state.qty[f.id]>0).map(f=>({id:f.id,label:f.label,qty:state.qty[f.id],price:f.price}));
  const cost=total();
  // One ticket per fare type, so a mixed order (e.g. 1 Youth + 1 Adult) is not filed under a single fare.
- const newTickets=lines.map(l=>({id:'demo-'+l.id+'-'+stampId,title:(l.qty>1?l.qty+' × ':'')+l.label+(l.qty>1?' tickets':' ticket'),category:l.label.split(' ')[0],expiry:'Today, 9:24 PM',value:l.qty*l.price,status:'ACTIVE',when:stamp(new Date()),sub:'Demo purchase · unused'}));
+ const newTickets=lines.map(l=>({id:'demo-'+l.id+'-'+stampId,title:(l.qty>1?l.qty+' × ':'')+l.label+(l.qty>1?' tickets':' ticket'),category:l.label.split(' ')[0],expiry:'Today, 9:24 PM',value:l.qty*l.price,status:'ACTIVE',when:stamp(new Date()),sub:'Demo purchase · unused',paidWith:methodLabel()}));
  state.tickets.unshift(...newTickets);
  const id=newTickets[0].id;
- state.lastOrder={lines,total:cost,method:methodLabel(),when:stamp(new Date())+' · demo',ticketId:id};
+ state.lastOrder={lines,total:cost,method:methodLabel(),when:stamp(new Date())+' · demo',ticketId:id,ticketIds:newTickets.map(t=>t.id),guest:!state.signedIn,email:state.signedIn?'':state.guestEmail.trim()};
  state.activeTicket=id;
  state.qty={youth:0,adult:0,senior:0};
  state.payError='';
@@ -432,7 +529,7 @@ function submitRefund(){
  const t=ticketById(state.refundTicket);
  if(!t||!refundable(t)){state.payError='That ticket cannot be refunded.';go('refund-review');return}
  t.status='REFUND_PENDING';
- state.refunds.unshift({id:'ref-'+Date.now(),ticketId:t.id,title:t.title,value:t.value,status:'Submitted',submitted:stamp(new Date()),approved:null,refunded:null,expectedApprove:addDays(2),expectedRefund:addDays(7),method:'Visa •••• '+state.last4});
+ state.refunds.unshift({id:'ref-'+Date.now(),ticketId:t.id,title:t.title,value:t.value,status:'Submitted',submitted:stamp(new Date()),approved:null,refunded:null,expectedApprove:addDays(2),expectedRefund:addDays(7),method:t.paidWith||('Visa •••• '+state.last4)});
  state.history=['home'];
  state.page='refund-submitted';
  state.popup=null;
@@ -450,7 +547,7 @@ function onClick(evt){
  const target=evt.target.closest('[data-action],[data-page],[data-nav]');
  if(!target) return;
  if(target.dataset.nav){
-  state.history=[];state.page=target.dataset.nav;state.modal=false;state.popup=null;state.payError='';render();return;
+  state.history=[];state.page=target.dataset.nav;state.returnTo='';state.modal=false;state.popup=null;state.payError='';state.authError='';state.loginFailed=false;render();return;
  }
  if(target.dataset.page && !target.dataset.action){
   if(target.dataset.page==='ticket-history') state.historyFilter='All';
@@ -463,12 +560,12 @@ function onClick(evt){
    state.routeError='';
    if(!state.routeOrigin.trim()) state.routeOrigin='My Location';
    const dest=state.routeDestination.trim();
-   if(!dest){state.routeError='Enter where you are going. You can type a landmark such as Maxwell Soccer Centre, or tap Home or Work.';render(false);return}
-   if(!knownPlace(dest)){state.routeError='No sample match for "'+dest+'". Showing sample routes to University of Calgary so you can continue. Try Maxwell Soccer Centre or pick a suggestion.';state.routeDestination='University of Calgary'}
+   if(!dest){state.routeError='Enter where you are going. You can type a landmark such as Maxwell Soccer Centre, or tap Home or Work.';render(false);return}const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();if(norm(state.routeOrigin)===norm(dest)){state.routeError='From and To are the same place ('+dest+'). Choose a different starting point or destination.';render(false);return}
+   if(!knownPlace(dest)){if(norm(state.routeOrigin)===norm('University of Calgary')){state.routeError='No sample match for "'+dest+'", and University of Calgary is already your starting point. Try Maxwell Soccer Centre or pick a suggestion.';render(false);return}state.routeError='No sample match for "'+dest+'". Showing sample routes to University of Calgary so you can continue. Try Maxwell Soccer Centre or pick a suggestion.';state.routeDestination='University of Calgary'}
    state.route=0;go('route-options');return;
   }
   case 'select-route': state.route=Number(target.dataset.index)||0;go('route-detail');return;
-  case 'save-route':{
+  case 'save-route':{if(!state.signedIn){state.popup={title:'Log in to save routes',body:'Saved trips belong to a registered account. You can still copy this route and paste it into a message.',ok:'Log in',okAction:'popup-login',cancel:'Not now'};render();return}
    const r=currentRoutes()[state.route]||currentRoutes()[0];
    state.activeJourney={origin:state.routeOrigin||'My Location',destination:state.routeDestination,minutes:r.minutes,index:state.route,delayText:r.delayText||'',label:r.label};
    state.notificationsRead=state.notificationsRead.filter(id=>id!=='journey');
@@ -484,11 +581,14 @@ function onClick(evt){
   case 'save-dest':{
    const place=state.routeDestination.trim();
    if(!place){toast('Choose a destination first.');return}
+   if(!state.signedIn){toast('Log in to save places to your account.');return}
    if(target.dataset.fav==='work') state.favWork=place; else state.favHome=place;
+   syncAccount();
    toast((target.dataset.fav==='work'?'Work':'Home')+' saved as '+place);return;
   }
   case 'use-fav':{
    state.routeOrigin=state.routeOrigin.trim()||'My Location';
+   if(!state.signedIn) return;
    state.routeDestination=target.dataset.fav==='work'?state.favWork:state.favHome;
    state.routeError='';
    if(state.page!=='route-search') go('route-search'); else render(false);
@@ -510,6 +610,7 @@ function onClick(evt){
    render();return;
   case 'confirm-clear-trip':
    state.activeJourney=null;state.popup=null;toast('Trip cleared');return;
+  case 'popup-login': state.popup=null;state.returnTo='route-detail';go('login');return;
   case 'popup-home': homeReset();return;
   case 'close-popup': state.popup=null;render(false);return;
   case 'quantity':{
@@ -525,14 +626,16 @@ function onClick(evt){
    state.payMethod=target.dataset.method;state.payError='';render(false);return;
   case 'pay':{
    if(total()<=0){toast('Add at least one ticket first.');return}
-   if((state.payMethod==='saved'||state.payMethod==='apple'||state.payMethod==='google') && !state.signedIn){
-    state.payError='Log in to use your saved card, or choose A different card and enter 4 digits.';render(false);return;
+   if(!state.signedIn&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.guestEmail.trim())){state.payError='Enter the email address we should send your ticket to, for example name@example.com.';render(false);const gm=document.getElementById('guest-email');if(gm) gm.focus();return}
+   if(!state.signedIn){const c=state.guestEmailConfirm.trim();const mismatch=!c?'Retype your email address in the Confirm email address box so we know it is right.':(c.toLowerCase()!==state.guestEmail.trim().toLowerCase()?'The two email addresses do not match. Check both boxes so your ticket goes to the right inbox.':'');if(mismatch){state.payError=mismatch;render(false);const gc=document.getElementById('guest-email-confirm');if(gc) gc.focus();return}}
+   if(state.payMethod==='saved' && !hasSavedCard()){
+    state.payError='There is no saved card to use. Choose another way to pay.';render(false);return;
    }
    if(state.payMethod==='other' && !/^\d{4}$/.test(state.otherLast4.trim())){
     state.payError='Enter the last 4 digits only, for example 4242. Do not type a full card number. 0000 previews a decline and 9999 previews a timeout.';render(false);return;
    }
    state.payError='';
-   state.popup={title:'Pay '+money(total())+'?',body:'Method: '+methodLabel()+'. This demo will not charge a real card. After you pay, you cannot return to this Pay button.',ok:'Pay now',okAction:'confirm-pay',cancel:'Go back'};
+   state.popup={title:'Pay '+money(total())+'?',body:'Method: '+methodLabel()+'. '+(state.signedIn?'':'Your ticket will be emailed to '+state.guestEmail.trim()+'. ')+'This demo will not charge a real card. After you pay, you cannot return to this Pay button.',ok:'Pay now',okAction:'confirm-pay',cancel:'Go back'};
    render();return;
   }
   case 'confirm-pay':{
@@ -546,13 +649,13 @@ function onClick(evt){
    },800);
    return;
   }
-  case 'open-new-ticket':
-   state.activeTicket=(state.lastOrder&&state.lastOrder.ticketId)||state.activeTicket;go('ticket-view');return;
-  case 'show-active':{
-   const ready=boardable();
-   if(!ready){toast('No ticket is ready to board. Buy a ticket first.');return}
-   state.activeTicket=ready.id;go('ticket-view');return;
-  }
+  case 'scan-ticket':{const t=ticketById(target.dataset.ids);if(!t){toast('There is no ticket to scan.');return}if(refundFor(t.id)||t.status==='REFUND_PENDING'||t.status==='REFUNDED'){toast('A ticket with a refund request cannot be scanned.');return}if(isInactivePass(t)){toast('Activate this pass before it can be used.');return}if(!canScan(t)){toast('This ticket cannot be scanned. Status: '+statusWord(t)+'.');return}if(t.pass){toast('Passes are not marked used. An active pass can be scanned again.');return}const time=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});t.status='USED';t.expiry='Used';t.sub='Used at '+time;state.activeTicket='';const nb=boardable();state.activeTicket=nb?nb.id:'';const more=state.page==='ticket-wallet'&&walletList().length>0;if(more){toast('Ticket scanned and marked used.');return}state.walletIds=null;homeReset();toast('Ticket scanned and marked used.');return}
+  case 'activate-pass':{const t=ticketById(target.dataset.ids);if(!t||!t.pass||t.status!=='INACTIVE'){toast('This pass cannot be activated.');return}if(refundFor(t.id)){toast('A pass with a refund request cannot be activated.');return}t.status='ACTIVE';t.sub='Activated '+stamp(new Date());toast('Pass activated. It is ready to use.');return}
+  case 'open-new-ticket':if(state.lastOrder&&state.lastOrder.guest){toast('Your ticket is in the email we sent you.');return}
+   state.walletIds=state.lastOrder?state.lastOrder.ticketIds:null;go('ticket-wallet');return;
+  case 'show-active':
+   if(!state.signedIn||!readyTickets().length){toast('No ticket is ready to board. Buy a ticket first.');return}
+   state.walletIds=null;go('ticket-wallet');return;
   case 'view-ticket':
    state.activeTicket=target.dataset.id||state.activeTicket;go('ticket-view');return;
   case 'receipt':{
@@ -579,9 +682,15 @@ function onClick(evt){
   }
   case 'ask-logout': state.modal=true;render(false);return;
   case 'close-modal': state.modal=false;render(false);return;
-  case 'logout-confirm': state.signedIn=false;state.modal=false;state.page='profile';state.history=[];render();return;
+  case 'logout-confirm': leaveAccount();state.modal=false;state.page='profile';state.history=[];toast('You are logged out. You can still buy tickets as a guest.');return;
   case 'toggle-dark': state.dark=!state.dark;render(false);return;
   case 'toggle-large': state.large=!state.large;render(false);return;
+  case 'go-auth': state.returnTo=target.dataset.back||'';go(target.dataset.to);return;
+  case 'open-email': go('ticket-email');return;
+  case 'forgot':
+   state.resetSent=false;state.authError='';state.resetEmail=/@/.test(state.loginId)?state.loginId.trim():(state.resetEmail||'');go('reset');return;
+  case 'open-reset-link': state.authError='';go('reset-new');return;
+  case 'reset-again': state.resetSent=false;state.resetEmail='';state.authError='';render(false);return;
   case 'copy-phone':
    const number='403-262-1000';
    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(number).then(()=>toast('403-262-1000 copied. This prototype cannot place the call.')).catch(()=>toast('Call 403-262-1000. This prototype cannot dial.'));
@@ -599,25 +708,61 @@ function onSubmit(evt){
  state.payError='';
  switch(form.dataset.form){
   case 'login':{
-   const username=String(fd.get('username')||'').trim();
-   const password=String(fd.get('password')||'');
-   if(!username){showFormError('Enter a username. The sample account is river_rider.');return}
-   if(password.length<4){showFormError('Enter a password of at least 4 characters. demo1234 works, and so does any other password of 4 or more characters.');return}
-   state.user=username;state.signedIn=true;go('profile');return;
+   const id=String(fd.get('username')||'').trim();
+   const pw=String(fd.get('password')||'');
+   state.loginId=id;state.loginFailed=false;
+   if(!id&&!pw){authFail('Enter your username or email and your password.','username');return}
+   if(!id){authFail('Enter your username or email.','username');return}
+   if(!pw){authFail('Enter your password.','password');return}
+   const acc=findAccount(id);
+   if(!acc||acc.password!==pw){
+    state.loginFailed=true;
+    authFail('The username or password is incorrect. Check for typos (passwords are case-sensitive) and try again. If you have forgotten your password, you can reset it.','password');
+    return;
+   }
+   state.authError='';state.loginId='';
+   loadAccount(acc);afterAuth();
+   toast('Logged in as '+acc.username);return;
   }
   case 'signup':{
    const username=String(fd.get('username')||'').trim();
    const email=String(fd.get('email')||'').trim();
    const password=String(fd.get('password')||'');
-   if(username.length<3){showFormError('Use a username of at least 3 characters, for example river_rider.');return}
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showFormError('Enter an email like name@example.com.');return}
-   if(password.length<4){showFormError('Use a password of at least 4 characters.');return}
-   state.user=username;state.email=email;state.signedIn=true;go('profile');return;
+   state.signupName=username;state.signupEmail=email;
+   if(username.length<3){authFail('Use a username of at least 3 characters, for example river_rider.','username');return}
+   if(/[\s@]/.test(username)){authFail('Usernames cannot contain spaces or @. Use letters, numbers or underscores.','username');return}
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authFail('Enter an email like name@example.com.','email');return}
+   if(password.length<MIN_PW){authFail('Use a password of at least '+MIN_PW+' characters.','password');return}
+   if(state.accounts.some(a=>a.username.toLowerCase()===username.toLowerCase())){authFail('That username is already taken. Try another one, or log in if it is yours.','username');return}
+   if(state.accounts.some(a=>a.email.toLowerCase()===email.toLowerCase())){authFail('There is already an account with that email. Log in instead, or reset your password if you have forgotten it.','email');return}
+   const acc={username,email,password,last4:'',favHome:'',favWork:'',tickets:[],refunds:[]};
+   state.accounts.push(acc);
+   state.signupName='';state.signupEmail='';state.authError='';
+   loadAccount(acc);afterAuth();
+   toast('Account created. Welcome, '+username+'!');return;
+  }
+  case 'reset':{
+   const email=String(fd.get('email')||'').trim();
+   state.resetEmail=email;
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authFail('Enter the email address you signed up with, for example name@example.com.','email');return}
+   state.authError='';state.resetSent=true;render(true);return;
+  }
+  case 'resetnew':{
+   const pw=String(fd.get('password')||'');
+   const cf=String(fd.get('confirm')||'');
+   const acc=state.accounts.find(a=>a.email.toLowerCase()===state.resetEmail.toLowerCase());
+   if(!acc){authFail('This reset link is no longer valid. Go back to log in and request a new one.');return}
+   if(pw.length<MIN_PW){authFail('Use a password of at least '+MIN_PW+' characters.','password');return}
+   if(pw!==cf){authFail('The two passwords do not match. Type the same password in both boxes.','confirm');return}
+   acc.password=pw;
+   state.authError='';state.resetSent=false;state.resetEmail='';state.loginId=acc.username;state.loginFailed=false;
+   state.history=['profile'];state.page='login';
+   toast('Password updated. Log in with your new password.');return;
   }
   case 'card':{
    const v=String(fd.get('last4')||'').trim();
    if(!/^\d{4}$/.test(v)){showFormError('Enter exactly 4 digits, for example 4242. Do not enter a full card number.');return}
-   state.last4=v;state.payMethod='saved';
+   state.last4=v;state.payMethod='saved';syncAccount();
    go('settings');
    toast(v==='0000'?'Saved. Payments with •••• 0000 will be declined. Change it back to 4242 for a successful demo payment.':'Saved Visa •••• '+v);return;
   }
@@ -626,12 +771,15 @@ function onSubmit(evt){
    const email=String(fd.get('email')||'').trim();
    if(!username){showFormError('Enter a username so you can log in again.');return}
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showFormError('Enter an email like name@example.com.');return}
-   state.user=username;state.email=email;go('profile');toast('Profile saved');return;
+   const clash=state.accounts.find(a=>a!==state.account&&(a.username.toLowerCase()===username.toLowerCase()||a.email.toLowerCase()===email.toLowerCase()));
+   if(clash){showFormError('That username or email is already used by another account.');return}
+   state.user=username;state.email=email;syncAccount();go('profile');toast('Profile saved');return;
   }
   case 'places':{
-   const home=state.favHome.trim();
-   const work=state.favWork.trim();
-   if(home.length<2||work.length<2){state.favEditError='Enter a place for Home and for Work, such as Sunalta Station or University of Calgary.';render(false);return}
+   const home=state.draftHome.trim();
+   const work=state.draftWork.trim();
+   if((home&&home.length<2)||(work&&work.length<2)){state.favEditError='Each place needs at least 2 characters, such as Sunalta Station. Clear a box to remove that place.';render(false);return}
+   state.favHome=home;state.favWork=work;syncAccount();
    state.favEditError='';toast('Saved places updated');go('route-search');return;
   }
   default: return;
